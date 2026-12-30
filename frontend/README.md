@@ -1,16 +1,17 @@
-# React + Vite
+# GameScope frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, Vite and Recharts. Needs the FastAPI backend on port 8000.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open http://localhost:5173. To use another backend address, set `API_URL`
+(in Docker on Windows or Mac: `http://host.docker.internal:8000`).
 
-## React Compiler
+## Backend endpoints
+`GET /games` (see games_endpoint.py) and `POST /chat` with `{"question"}`,
+returning `{"answer", "sources": [{"title", "snippet"}]}`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Render
+Static Site: build `npm install && npm run build`, publish `dist`, and set
+`VITE_API_URL` to the backend URL. Allow the site's address in the backend CORS settings.
