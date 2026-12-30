@@ -35,3 +35,7 @@ models/*
 
 # Logs
 *.log
+
+# Dataset files
+datasets/*
+!datasets/README.md
