@@ -12,7 +12,7 @@ services:
     command: npm run dev -- --host 0.0.0.0
     restart: unless-stopped
 
-  notebooks:
+  notebook:
     build:
       context: ./notebooks
       dockerfile: Dockerfile
@@ -32,6 +32,20 @@ services:
       --allow-root
     restart: unless-stopped
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gamescope-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+      - ./models:/code/models:ro
+      - ./datasets:/code/datasets:ro
+    environment:
+      PORT: 8000
+    restart: unless-stopped
+
 volumes:
   frontend_node_modules:
-
