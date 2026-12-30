@@ -12,5 +12,26 @@ services:
     command: npm run dev -- --host 0.0.0.0
     restart: unless-stopped
 
+  notebooks:
+    build:
+      context: ./notebooks
+      dockerfile: Dockerfile
+    container_name: gamescope-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --ServerApp.token=''
+      --ServerApp.password=''
+      --allow-root
+    restart: unless-stopped
+
 volumes:
   frontend_node_modules:
+
