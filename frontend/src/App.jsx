@@ -64,13 +64,13 @@ function Chart({ dim, title }) {
       {state.data && (rows.length === 0 ? <p className="note">No data returned.</p> : (
         <ResponsiveContainer width="100%" height={300}>
           <Wrapper data={rows} layout={isYear ? 'horizontal' : 'vertical'}>
-            <CartesianGrid stroke="#2a3050" />
-            <XAxis type={isYear ? 'category' : 'number'} dataKey={isYear ? 'name' : undefined} stroke="#9aa0bd" />
-            <YAxis type={isYear ? 'number' : 'category'} dataKey={isYear ? undefined : 'name'} width={isYear ? 50 : 110} stroke="#9aa0bd" />
-            <Tooltip contentStyle={{ background: '#171c33', border: '1px solid #2a3050' }} cursor={{ fill: '#ffffff10' }} />
+            <CartesianGrid stroke="#2b3a48" />
+            <XAxis type={isYear ? 'category' : 'number'} dataKey={isYear ? 'name' : undefined} stroke="#93a4b5" />
+            <YAxis type={isYear ? 'number' : 'category'} dataKey={isYear ? undefined : 'name'} width={isYear ? 50 : 110} stroke="#93a4b5" />
+            <Tooltip contentStyle={{ background: '#18232e', border: '1px solid #2b3a48' }} cursor={{ fill: '#ffffff10' }} />
             {isYear
-              ? <Line dataKey="sales" stroke="#a78bfa" strokeWidth={3} dot={false} />
-              : <Bar dataKey="sales" fill="#8b5cf6" radius={[0, 4, 4, 0]} />}
+              ? <Line dataKey="sales" stroke="#5eead4" strokeWidth={3} dot={false} />
+              : <Bar dataKey="sales" fill="#2dd4bf" radius={[0, 4, 4, 0]} />}
           </Wrapper>
         </ResponsiveContainer>
       ))}

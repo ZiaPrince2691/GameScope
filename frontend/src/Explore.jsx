@@ -5,7 +5,7 @@ export const API = import.meta.env.VITE_API_URL || '/api'
 const FILTERS = { genre: 'Genre', platform: 'Platform', publisher: 'Publisher', year_of_release: 'Release year' }
 const REGIONS = { na_sales: 'North America', eu_sales: 'Europe', jp_sales: 'Japan', other_sales: 'Other' }
 const COLUMNS = { name: 'Game', platform: 'Platform', year_of_release: 'Year', genre: 'Genre', publisher: 'Publisher', global_sales: 'Sales (M)', critic_score: 'Critic', user_score: 'User' }
-const tip = { contentStyle: { background: '#171c33', border: '1px solid #2a3050' }, cursor: { fill: '#ffffff10' } }
+const tip = { contentStyle: { background: '#18232e', border: '1px solid #2b3a48' }, cursor: { fill: '#ffffff10' } }
 
 let cache
 const loadGames = () => (cache ??= fetch(API + '/games').then((r) => {
@@ -45,8 +45,8 @@ function Bars({ title, data, value = 'sales' }) {
     <section className="panel"><h2>{title}</h2>
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={data} layout="vertical">
-          <XAxis type="number" stroke="#9aa0bd" /><YAxis type="category" dataKey="name" width={130} stroke="#9aa0bd" />
-          <Tooltip {...tip} /><Bar dataKey={value} fill="#8b5cf6" />
+          <XAxis type="number" stroke="#93a4b5" /><YAxis type="category" dataKey="name" width={130} stroke="#93a4b5" />
+          <Tooltip {...tip} /><Bar dataKey={value} fill="#2dd4bf" />
         </BarChart>
       </ResponsiveContainer>
     </section>
@@ -82,15 +82,15 @@ export function Overview() {
           {[['sales', 'Sales by release year (M)'], ['games', 'Releases per year']].map(([key, title]) => (
             <section className="panel" key={key}><h2>{title}</h2>
               <ResponsiveContainer width="100%" height={260}>
-                <LineChart data={years}><XAxis dataKey="name" stroke="#9aa0bd" /><YAxis stroke="#9aa0bd" /><Tooltip {...tip} />
-                  <Line dataKey={key} stroke="#a78bfa" strokeWidth={2} dot={false} /></LineChart>
+                <LineChart data={years}><XAxis dataKey="name" stroke="#93a4b5" /><YAxis stroke="#93a4b5" /><Tooltip {...tip} />
+                  <Line dataKey={key} stroke="#5eead4" strokeWidth={2} dot={false} /></LineChart>
               </ResponsiveContainer>
             </section>
           ))}
           <section className="panel"><h2>Genre preference by region (%)</h2>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={mix}><XAxis dataKey="name" stroke="#9aa0bd" /><YAxis stroke="#9aa0bd" /><Tooltip {...tip} /><Legend />
-                <Bar dataKey="North America" fill="#8b5cf6" /><Bar dataKey="Europe" fill="#38bdf8" /><Bar dataKey="Japan" fill="#f472b6" /></BarChart>
+              <BarChart data={mix}><XAxis dataKey="name" stroke="#93a4b5" /><YAxis stroke="#93a4b5" /><Tooltip {...tip} /><Legend />
+                <Bar dataKey="North America" fill="#2dd4bf" /><Bar dataKey="Europe" fill="#f2b84b" /><Bar dataKey="Japan" fill="#f47c6c" /></BarChart>
             </ResponsiveContainer>
           </section>
         </div>
