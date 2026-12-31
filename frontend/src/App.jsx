@@ -8,7 +8,7 @@ const PAGES = ['Overview', 'Explore Games', 'EDA & Insights', 'Sales Prediction'
 
 async function api(path, options) {
   const res = await fetch(API + path, options)
-  if (!res.ok) throw new Error(`Request failed (${res.status}). Check the backend terminal.`)
+  if (!res.ok) throw new Error(res.status === 422 ? 'Some values are outside the accepted limits.' : `Request failed (${res.status}). Check the backend terminal.`)
   return res.json()
 }
 
@@ -88,10 +88,10 @@ const Insights = () => (
 )
 
 const NUMBERS = [
-  ['year_of_release', 'Release year', 1980, 2030, 1],
+  ['year_of_release', 'Release year (1980–2016)', 1980, 2016, 1],
   ['critic_score', 'Critic score (0–100)', 0, 100, 'any'],
   ['critic_count', 'Number of critics', 0, undefined, 1],
-  ['user_score', 'User score (0–10)', 0, 10, 0.1],
+  ['user_score', 'User score (0–10)', 0, 10, 'any'],
   ['user_count', 'Number of user ratings', 0, undefined, 1],
 ]
 
