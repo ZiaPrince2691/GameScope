@@ -28,10 +28,10 @@ dist/
 Thumbs.db
 
 # Generated datasets and model artifacts
-data/*
-!data/README.md
-models/*
-!models/README.md
+# data/*
+# !data/README.md
+# models/*
+# !models/README.md
 
 # Logs
 *.log
