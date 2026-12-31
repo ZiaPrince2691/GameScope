@@ -32,3 +32,14 @@ def test_options_and_stats():
     for name in ["platform", "genre", "publisher", "year_of_release"]:
         assert client.get(f"/stats/{name}").status_code == 200
     assert client.get("/stats/abc").status_code == 422
+
+
+def test_games():
+    rows = client.get("/games").json()
+    assert len(rows) == 16715
+    assert {"name", "platform", "genre", "global_sales"} <= rows[0].keys()
+
+
+def test_api_prefix():
+    assert client.get("/api/health").status_code == 200
+    assert client.post("/api/predict", json=GAME).status_code == 200

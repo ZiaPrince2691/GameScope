@@ -17,6 +17,7 @@ Open http://localhost:8000/docs to try the API. Run tests with `python -m pytest
 | Method | Path | Purpose |
 |---|---|---|
 | GET | /health | Is the server running |
+| GET | /games | All game entries |
 | GET | /options | Allowed dropdown values |
 | GET | /stats/(platform, genre, publisher or year_of_release) | Chart data |
 | POST | /predict | Estimated sales in millions |
@@ -27,3 +28,5 @@ Example body for /predict (only platform and genre are required):
      "rating": "M", "year_of_release": 2015, "critic_score": 85}
 
 Set ALLOWED_ORIGINS to your deployed frontend address.
+
+Every endpoint also works with an /api prefix. /chat (RAG) is not included yet.
