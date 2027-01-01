@@ -26,8 +26,6 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/code
-      - ./models:/code/models:ro
-      - ./datasets:/code/datasets:ro
     environment:
       PORT: 8000
     restart: unless-stopped
