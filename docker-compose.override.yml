@@ -1,0 +1,23 @@
+# Docker Compose merges this with docker-compose.yml automatically (local use only)
+services:
+  backend:
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBEDDINGS: ollama
+      OLLAMA_URL: http://ollama:11434
+      CHROMA_DIR: /data/chroma
+    depends_on:
+      - ollama
+    volumes:
+      - chroma_data:/data/chroma
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  ollama_models:
+  chroma_data:
+  

@@ -9,6 +9,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from app import model
 from app.schemas import GameInput, Prediction
+from app.assistant.router import router as assistant_router
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "datasets" / "video_games_sales_cleaned.csv"
 games = pd.read_csv(DATA_FILE)
@@ -78,3 +79,4 @@ def predict(game: GameInput):
 # Serve the same routes with and without /api, so the Vite proxy works either way
 app.include_router(router)
 app.include_router(router, prefix="/api", include_in_schema=False)
+app.include_router(assistant_router)
