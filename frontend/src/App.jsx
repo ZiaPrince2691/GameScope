@@ -165,40 +165,49 @@ const Todo = ({ children }) => <p className="note"><b>To be added:</b> {children
 const About = () => (
   <section className="panel prose">
     <h2>Introduction</h2>
-    <p>GameScope is a video game market intelligence platform for exploring historical sales and estimating a game’s global sales.</p>
+    <p>GameScope is a video game market intelligence platform for exploring historical sales, estimating a game’s global sales and asking questions about the data.</p>
 
     <h2>Objectives</h2>
-    <p>Compare genres, platforms, publishers and regions, predict global sales, and answer gaming-market questions with cited sources.</p>
+    <p>Compare genres, platforms, publishers and regions, estimate global sales with machine learning, and answer questions about the dataset in plain language.</p>
 
     <h2>Dataset</h2>
-    <p>Video Game Sales with Ratings, from Kaggle. Each record is one game on one platform. Data ends in December 2016.</p>
-    <Todo>dataset link.</Todo>
+    <p>Video Game Sales with Ratings, from Kaggle, with data up to December 2016. The raw file has 16,719 records and the cleaned file 16,715. Each record is one game on one platform.</p>
+    <p>
+      Source:{' '}
+      <a
+        href="https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Video Game Sales with Ratings on Kaggle
+      </a>
+    </p>
 
     <h2>Feature definitions</h2>
-    <p>platform, genre, publisher and rating describe the game. year_of_release is its release year. na_sales, eu_sales, jp_sales, other_sales and global_sales are in millions of units. critic_score (0–100) and user_score (0–10) are review scores, with critic_count and user_count giving the number of reviews.</p>
+    <p>name, platform, genre, publisher, developer and rating describe the game, and year_of_release is its release year. na_sales, eu_sales, jp_sales, other_sales and global_sales are in millions of units. critic_score (0–100) and user_score (0–10) are review scores, with critic_count and user_count giving the number of reviews. user_score_100, has_critic_score and has_user_score were added during cleaning.</p>
 
     <h2>Data cleaning</h2>
-    <p>The analysis uses a cleaned CSV. Unknown publishers are left out of publisher rankings, and games without a release year are left out of yearly charts.</p>
-    <Todo>how missing values, duplicates, invalid records and data types were handled.</Todo>
+    <p>We standardised column names and text, and removed two records without a name or genre. User scores marked “tbd” became missing, and release years after 2016 were set to missing. Split duplicate records for Madden NFL 13 and Sonic the Hedgehog on PS3 were merged. Missing publisher, developer and rating values became “Unknown”, and the K-A rating was merged into E. Missing review scores were not filled in; flag columns record their presence. Finally, we set data types and checked that regional sales match global sales within rounding.</p>
 
     <h2>Exploratory data analysis</h2>
-    <p>pandas and matplotlib were used to study sales distribution, platforms, genres, publishers, years, regions and review scores. Critic scores relate to sales more strongly (Pearson 0.25) than user scores (0.09).</p>
+    <p>Using pandas and matplotlib, we studied sales distribution, platforms, genres, publishers, release years, regions and review scores. Sales are highly skewed: the median is 0.17 million and the mean 0.53 million. PS2 leads platforms, Action leads genres, Nintendo leads publishers and North America is the largest region. Critic scores are more strongly related to sales (Pearson 0.25) than user scores (0.09).</p>
 
     <h2>Machine learning</h2>
-    <p>The backend’s prediction endpoint estimates global sales from game attributes.</p>
-    <Todo>model name, baseline, train/test split, MAE, RMSE and R².</Todo>
+    <p>The model uses platform, genre, publisher, rating, release year, review scores and review counts. Regional sales are excluded to prevent data leakage. Sales are log-transformed, numeric gaps are filled with the training median and flagged, and categories are one-hot encoded.</p>
+    <p>We split the data about 80/20 (13,332 training and 3,383 test records), keeping each title on one side. Five-fold cross-validation on the training data compared a mean baseline (R² 0.00), ridge regression (0.41) and random forest (0.55). Random forest was selected.</p>
+    <p>On the test set, its mean absolute error is 0.352 million units (baseline 0.494) and its RMSE is 1.058 million (baseline 1.317). R² is 0.49 on the log scale and 0.34 in original units. The training R² of 0.77 shows some overfitting.</p>
 
     <h2>AI assistant and RAG</h2>
-    <p>Planned: retrieve passages from gaming documents, answer from them and show the sources. The chat screen is ready, but the retrieval service is not built yet.</p>
+    <p>A language model classifies each question. Questions about the dataset are answered from retrieved documentation generated from the cleaned data. Calculations use a structured query plan that the backend validates and runs with pandas; model-written code is never executed. Local retrieval uses ChromaDB with nomic-embed-text embeddings through Ollama, with keyword search as the fallback. Answers are written by a model served by Groq.</p>
 
     <h2>Technologies</h2>
-    <p>Python, pandas, NumPy, matplotlib, FastAPI, React, Recharts, Vite and Docker.</p>
+    <p>Python, pandas, NumPy, matplotlib, scikit-learn, joblib, Jupyter, FastAPI, React, Recharts, Vite, Docker, ChromaDB, Ollama and Groq.</p>
 
     <h2>Workflow and architecture</h2>
-    <p>Kaggle data → cleaning → analysis and model → FastAPI backend → React frontend.</p>
+    <p>Kaggle data → cleaning → exploratory analysis → model training → FastAPI backend → React frontend. The assistant runs inside the backend, combining document retrieval with pandas analysis.</p>
 
     <h2>Limitations</h2>
-    <p>About half the games have no scores, and digital sales and recent releases may be under-represented. Correlation does not show cause, and a prediction is not a guarantee.</p>
+    <p>About half the records have no review scores, and digital sales and recent releases may be under-represented. The model relies on information available after release, so it cannot forecast unreleased games, and it accepts release years only up to 2016. The assistant can misread questions. Correlation does not show cause.</p>
   </section>
 )
 
